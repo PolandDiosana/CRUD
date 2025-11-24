@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════
+   UC ICT CONGRESS - SIMPLE PATTERN TO MEMORIZE
+═══════════════════════════════════════════════════════════
+
+📁 FILE STRUCTURE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. index.php          → Menu page
+2. registration.php   → Add/View/Delete students
+3. registration_edit.php → Edit student
+4. attendance.php     → Mark attendance
+5. raffle.php         → Pick winner
+6. report_campus.php  → Report by campus
+7. report_summary.php → Summary report
+
+
+🔧 EVERY PHP FILE FOLLOWS THIS PATTERN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: require_once 'database.php';
+
+STEP 2: Process form (if $_POST)
+       - Get data: $var = $_POST['field'];
+       - Run SQL: mysqli_query($conn, "SQL...");
+       - Redirect: header("Location: page.php");
+
+STEP 3: Get data (if needed)
+       - $result = mysqli_query($conn, "SELECT...");
+       - $row = mysqli_fetch_assoc($result);
+
+STEP 4: Display HTML
+       - Form with method="POST"
+       - Table with <?php while... ?>
+       - Echo data: <?php echo $row['field']; ?>
+
+
+📊 DATABASE TABLE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Table: Registration
+Fields:
+  - idNum (Primary Key)
+  - campus
+  - studFName
+  - studLName
+  - amountPaid
+  - attended (Yes/No)
+
+
+💾 SQL COMMANDS (MEMORIZE THESE):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CREATE: INSERT INTO Registration (fields) VALUES ('values');
+READ:   SELECT * FROM Registration WHERE condition;
+UPDATE: UPDATE Registration SET field='value' WHERE idNum='123';
+DELETE: DELETE FROM Registration WHERE idNum='123';
+
+
+🎯 KEY PATTERNS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Always start with: require_once 'database.php';
+✓ Always use: mysqli_query($conn, "SQL...");
+✓ Always redirect after save: header("Location: page.php");
+✓ Always loop data: <?php while($row = mysqli_fetch_assoc($result)): ?>
+✓ Always echo: <?php echo $row['field']; ?>
+
+
+📝 FORM PATTERN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<form method="POST">
+    <input type="text" name="field" required>
+    <button type="submit">Save</button>
+</form>
+
+Then in PHP:
+if ($_POST) {
+    $field = $_POST['field'];
+    mysqli_query($conn, "SQL...");
+    header("Location: page.php");
+}
+
+
+🔗 LINKS PATTERN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<a href="page.php">Link Text</a>
+<a href="page.php?idNum=123">Edit</a>
+<a href="page.php?delete=123">Delete</a>
+
+Then in PHP:
+if (isset($_GET['idNum'])) {
+    $idNum = $_GET['idNum'];
+}
+
+
+═══════════════════════════════════════════════════════════
+   THAT'S IT! MEMORIZE THIS PATTERN!
+═══════════════════════════════════════════════════════════
+
